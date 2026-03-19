@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Vegas · Google Next 2026 · Fabio & Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080d18;
+    --surface: #0f1829;
+    --surface2: #162035;
+    --border: #1d2d46;
+    --text: #e2e8f0;
+    --muted: #5a7080;
+    --dim: #8ba5b8;
+    --gold: #f59e0b;
+    --gold-bg: #1a1200;
+    --gold-border: #78350f;
+    --green: #10b981;
+    --green-bg: #021a0d;
+    --green-border: #064e3b;
+    --blue: #3b82f6;
+    --blue-bg: #030d1f;
+    --blue-border: #1e3a5f;
+    --purple: #8b5cf6;
+    --purple-bg: #0d061f;
+    --purple-border: #2e1065;
+    --orange-bg: #1a0e03;
+    --orange-border: #7c2d12;
+    --teal: #06b6d4;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.55; }
+
+  .hero {
+    padding: 28px 20px 22px;
+    text-align: center;
+    background: linear-gradient(160deg, #080d18 0%, #0c1830 55%, #080d18 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .hero::after {
+    content:'';position:absolute;inset:0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245,158,11,.09) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .eyebrow { font-family:'Syne',sans-serif; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .hero h1 { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:#fff; margin-bottom:5px; }
+  .hero-sub { font-size:13px; color:var(--dim); }
+  .pills { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .pill { background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:11px; color:var(--dim); }
+  .pill b { color:var(--text); }
+
+  .bbar { background:var(--surface); border-bottom:1px solid var(--border); padding:10px 20px; }
+  .bbar-inner { max-width:840px; margin:0 auto; display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .bbar-label { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-right:3px; }
+  .bchip { padding:3px 10px; border-radius:5px; font-size:11px; font-weight:600; }
+  .btotal { margin-left:auto; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; color:var(--green); }
+  .bnote { width:100%; font-size:10px; color:var(--muted); }
+
+  .car-banner {
+    background: linear-gradient(90deg, #0a1a10, #0d2010);
+    border-bottom: 1px solid #134d1f;
+    padding: 9px 20px;
+  }
+  .car-inner { max-width:840px; margin:0 auto; display:flex; align-items:center; gap:10px; font-size:12px; }
+  .car-inner b { color:#4ade80; }
+
+  .main { max-width:840px; margin:0 auto; padding:0 20px 50px; }
+
+  .nav {
+    display:flex; gap:4px; flex-wrap:wrap;
+    padding:12px 0; border-bottom:1px solid var(--border);
+    position:sticky; top:0; background:var(--bg); z-index:20;
+    margin-bottom:22px;
+  }
+  .nb {
+    padding:6px 11px; border-radius:7px; border:1px solid var(--border);
+    background:var(--surface); color:var(--muted); cursor:pointer;
+    font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600;
+    text-align:center; line-height:1.4; transition:all .15s; white-space:nowrap;
+  }
+  .nb:hover { background:var(--surface2); color:var(--text); }
+  .nb.on { background:var(--gold); border-color:var(--gold); color:#000; font-weight:700; }
+
+  .dc { display:none; }
+  .dc.on { display:block; animation:fadeup .22s ease; }
+  @keyframes fadeup { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  .dh { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; gap:10px; }
+  .dh-l .dt { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:#fff; }
+  .dh-l .ds { font-size:12px; color:var(--muted); margin-top:3px; }
+  .badge { padding:3px 10px; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; flex-shrink:0; margin-top:3px; }
+
+  .tl { display:flex; flex-direction:column; }
+  .ti { display:flex; gap:11px; position:relative; }
+  .ti:not(:last-child)::before { content:''; position:absolute; left:51px; top:28px; bottom:-4px; width:1px; background:var(--border); }
+  .ti-t { min-width:42px; font-size:10px; font-weight:700; color:var(--muted); text-align:right; padding-top:7px; line-height:1.2; flex-shrink:0; }
+  .ti-i { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; margin-top:2px; }
+  .ti-b { flex:1; padding:3px 0 18px; }
+  .ti-ti { font-weight:600; color:var(--text); font-size:14px; margin-bottom:3px; }
+  .ti-d { font-size:12px; color:var(--dim); line-height:1.55; }
+
+  .blk { border-radius:8px; padding:9px 12px; margin-top:7px; font-size:12px; line-height:1.55; }
+  .bi { background:var(--blue-bg); border:1px solid var(--blue-border); color:#93c5fd; }
+  .bw { background:var(--gold-bg); border:1px solid var(--gold-border); color:#fde068; }
+  .bg { background:var(--green-bg); border:1px solid var(--green-border); color:#86efac; }
+  .ba { background:var(--surface); border:1px solid var(--border); color:var(--dim); }
+  .bsp { background:var(--purple-bg); border:1px solid var(--purple-border); color:#c4b5fd; }
+  .blk .bk-t { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+
+  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:600; margin-top:5px; margin-right:4px; }
+  .tc { background:var(--gold-bg); border:1px solid var(--gold-border); color:#fde047; }
+  .tt { background:var(--blue-bg); border:1px solid var(--blue-border); color:#93c5fd; }
+  .th { background:#2a0c0c; border:1px solid #7f1d1d; color:#fca5a5; }
+  .tg { background:var(--green-bg); border:1px solid var(--green-border); color:#86efac; }
+
+  .og { margin-top:9px; }
+  .ob { padding:5px 11px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; font-size:11px; font-weight:600; margin-right:5px; margin-bottom:5px; font-family:'DM Sans',sans-serif; transition:all .15s; }
+  .ob:hover { background:var(--surface2); color:var(--text); }
+  .ob.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .op { display:none; margin-top:8px; }
+  .op.show { display:block; }
+
+  .sep { height:1px; background:var(--border); margin:14px 0; }
+
+  .sticky-note { background:var(--gold-bg); border:1px solid var(--gold-border); border-radius:9px; padding:11px 14px; margin:16px 0; }
+  .sn-t { font-family:'Syne',sans-serif; font-weight:700; font-size:11px; color:var(--gold); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; }
+  .sticky-note ul { list-style:none; }
+  .sticky-note ul li { font-size:12px; color:#fde68a; padding:2px 0; }
+  .sticky-note ul li::before { content:"→ "; color:var(--gold); }
+
+  /* Drive map row */
+  .drive-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .drive-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:9px 12px; flex:1; min-width:160px; }
+  .drive-card .dc-dest { font-weight:700; color:var(--text); font-size:12px; }
+  .drive-card .dc-dist { font-size:11px; color:var(--muted); margin-top:2px; }
+  .drive-card .dc-note { font-size:11px; color:var(--dim); margin-top:4px; line-height:1.4; }
+  .drive-card .dc-badge { display:inline-block; font-size:10px; font-weight:600; border-radius:4px; padding:1px 7px; margin-top:5px; }
+
+  .footer { text-align:center; padding:18px 20px; font-size:11px; color:var(--muted); border-top:1px solid var(--border); margin-top:30px; }
+
+  @media(max-width:560px) {
+    .hero h1 { font-size:19px; }
+    .dh-l .dt { font-size:16px; }
+    .ti-t { min-width:32px; font-size:9px; }
+    .drive-card { min-width:130px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Piano di Viaggio · v2 con Auto a Noleggio</div>
+  <h1>✈️ Las Vegas · Google Next 2026</h1>
+  <div class="hero-sub">19–26 Aprile · Aria Resort &amp; Casino · Budget attività: $800</div>
+  <div class="pills">
+    <div class="pill">✈️ Volo <b>LH 289/4352/4353/288</b></div>
+    <div class="pill">🏨 <b>Aria CityCenter</b></div>
+    <div class="pill">🎫 Google Next <b>22–24 Apr</b></div>
+    <div class="pill">🚗 Auto a noleggio <b>19–25 Apr</b></div>
+    <div class="pill">🌍 Fuso <b>LAS = IT −9h</b></div>
+  </div>
+</div>
+
+<div class="bbar">
+  <div class="bbar-inner">
+    <span class="bbar-label">Budget</span>
+    <span class="bchip" style="background:#1e3a5f;color:#93c5fd">🏜️ Canyon ~$80/pp (auto propria)</span>
+    <span class="bchip" style="background:var(--purple-bg);color:#c084fc">🏒 NHL ~$120</span>
+    <span class="bchip" style="background:var(--green-bg);color:#34d399">⛳ Golf ~$160</span>
+    <span class="bchip" style="background:var(--purple-bg);color:#ddd6fe">🌀 Sphere ~$140</span>
+    <span class="bchip" style="background:var(--gold-bg);color:#fde047">🛍️ Shopping ~$300</span>
+    <span class="bchip" style="background:var(--surface);color:#94a3b8">🎲 Varie ~$60</span>
+    <div class="btotal">~$860 / $800</div>
+    <div class="bnote">⚠️ Leggermente oltre budget con Sphere (~$60 in più) — scalabile rinunciando al Sphere o riducendo shopping. Pranzi e cene 21–25 apr coperti dall'azienda · Hotel già pagato</div>
+  </div>
+</div>
+
+<div class="car-banner">
+  <div class="car-inner">
+    🚗 <b>Auto a noleggio attiva 19–25 aprile</b> — Ritiro direttamente all'aeroporto Harry Reid all'arrivo (eviti taxi per tutto il viaggio). Massima libertà su canyon, golf, outlets. Parcheggio all'Aria disponibile (verifica costo con hotel). Porta patente internazionale + quella italiana.
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="nav">
+    <button class="nb on" onclick="sd(0)">Dom 19<br>🛬 Arrivo</button>
+    <button class="nb" onclick="sd(1)">Lun 20<br>🏜️ Canyon</button>
+    <button class="nb" onclick="sd(2)">Mar 21<br>🌀 Sphere</button>
+    <button class="nb" onclick="sd(3)">Mer 22<br>🎤 Keynote</button>
+    <button class="nb" onclick="sd(4)">Gio 23<br>🎤 Sessions</button>
+    <button class="nb" onclick="sd(5)">Ven 24<br>🛍️ Shopping</button>
+    <button class="nb" onclick="sd(6)">Sab 25<br>⛳ Golf+✈️</button>
+  </div>
+
+  <!-- ===== D0 Arrivo ===== -->
+  <div class="dc on" id="d0">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Domenica 19 Aprile — Arrivo</div>
+        <div class="ds">BLQ 06:15 → FRA → LAS 15:35 · Ritiro auto aeroporto · Aria check-in</div>
+      </div>
+      <div class="badge" style="background:#1e3a5f;color:#60a5fa">✈️ Viaggio</div>
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">06:15</div>
+        <div class="ti-i" style="background:#1e3a5f">✈️</div>
+        <div class="ti-b">
+          <div class="ti-ti">LH 289 — Bologna → Frankfurt</div>
+          <div class="ti-d">A319 · 1h 35m · Arrivo FRA Terminal 1 07:50 · Scalo ~5h</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">12:50</div>
+        <div class="ti-i" style="background:#1e3a5f">✈️</div>
+        <div class="ti-b">
+          <div class="ti-ti">LH 4352 — Frankfurt → Las Vegas (LAS)</div>
+          <div class="ti-d">A330-300 · 11h 45m · Arrivo Terminal 3 ore 15:35</div>
+          <div class="blk bw"><div class="bk-t">⏰ Jet lag</div>Le 15:35 LAS = le 00:35 italiane. Dormite il più possibile sul volo lungo.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">~15:50</div>
+        <div class="ti-i" style="background:#0a2010">🚗</div>
+        <div class="ti-b">
+          <div class="ti-ti">🚗 Ritiro auto a noleggio — Harry Reid Airport</div>
+          <div class="ti-d">Le società di noleggio (Hertz, Enterprise, Budget) sono in Terminal 3 o raggiungibili con shuttle interno. Avere la prenotazione già fatta. Con l'auto: niente attese taxi per tutto il soggiorno.</div>
+          <div class="blk bg"><div class="bk-t">💡 Consiglio pratico</div>Prendi un SUV o almeno una berlina con GPS integrato (o usa Google Maps offline). Scarica la mappa offline di Nevada/Arizona prima di partire — utile nei canyon senza segnale.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">~17:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🏨</div>
+        <div class="ti-b">
+          <div class="ti-ti">Check-in Aria Resort &amp; Casino</div>
+          <div class="ti-d">3730 Las Vegas Blvd S. Parcheggio self-park o valet disponibili. Con l'auto, l'Aria è comodissima per raggiungere il Convention Center di Google Next (2 min in auto o 15 min a piedi).</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">Sera</div>
+        <div class="ti-i" style="background:var(--surface2)">🌆</div>
+        <div class="ti-b">
+          <div class="ti-ti">Prima serata — Fontane del Bellagio + Strip walk</div>
+          <div class="ti-d">Lascia l'auto parcheggiata e cammina. Le fontane del Bellagio (gratis, ogni 15-30 min la sera) sono a 10 min a piedi. Cena leggera — il corpo è già a mezzanotte italiana. Punta a dormire presto per recuperare sul fuso.</div>
+          <span class="tag tc">$0 fontane Bellagio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D1 Grand Canyon ===== -->
+  <div class="dc" id="d1">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Lunedì 20 Aprile — Grand Canyon South Rim</div>
+        <div class="ds">Con auto propria · Hoover Dam di passaggio · Sera: NHL Playoff</div>
+      </div>
+      <div class="badge" style="background:var(--green-bg);color:#86efac">🏜️ Libero</div>
+    </div>
+    <div class="blk bw" style="margin-bottom:14px">
+      <div class="bk-t">⚠️ Non-resident fee 2026 — OBBLIGATORIO</div>
+      Dal 1° gennaio 2026 il NPS applica <b>$100/pp</b> per non-residenti USA al Grand Canyon National Park (South Rim). Si paga all'ingresso, non online. Alternativa: America the Beautiful Non-Resident Annual Pass ($250) che copre fino a 4 adulti — conveniente se visitate più parchi (Red Rock, Valley of Fire accettano la versione standard americana, non questa).
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">06:00</div>
+        <div class="ti-i" style="background:#1e3a5f">🚗</div>
+        <div class="ti-b">
+          <div class="ti-ti">Partenza — Las Vegas → Grand Canyon South Rim (~4.5h)</div>
+          <div class="ti-d">Con l'auto propria hai massima flessibilità: stop quando vuoi, ritmo vostro, niente bus tour. Percorso consigliato: US-93 South → AZ-89 → AZ-64 North verso Grand Canyon Village.</div>
+          <div class="blk bi" style="margin-top:7px">
+            <div class="bk-t">🛑 Stop consigliato: Hoover Dam (+45 min)</div>
+            A 45 min da Vegas sulla US-93. Con l'auto puoi fermarti al Hoover Dam Bypass Bridge per le foto e una visita rapida esterna — gratis il ponte. Se vuoi la visita interna al Power Plant: $30/pp, prenota in anticipo su usbr.gov. Poi riprendi verso il Canyon.
+          </div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">11:30</div>
+        <div class="ti-i" style="background:#1a2e0f">🏜️</div>
+        <div class="ti-b">
+          <div class="ti-ti">Grand Canyon National Park — South Rim</div>
+          <div class="ti-d">Mather Point (primo viewpoint, 45 min, il più famoso) → Bright Angel Visitor Center (~2h, trail sul bordo del rim con viste sul Colorado River 1.600m sotto) → Yavapai Point. Con l'auto puoi spostarti tra i viewpoint liberamente. Pranzo al Bright Angel Lodge o al Maswik Lodge nel parco.</div>
+          <div class="blk bg" style="margin-top:7px">
+            <div class="bk-t">💡 Vantaggio auto vs bus tour</div>
+            Con la macchina risparmiate ~$80/pp di tour bus e avete +3h in più nel parco. Rientro quando volete — niente schiavi del bus.
+          </div>
+          <span class="tag tc">$100/pp non-resident fee + benzina</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">15:30</div>
+        <div class="ti-i" style="background:#1e3a5f">🚗</div>
+        <div class="ti-b">
+          <div class="ti-ti">Rientro verso Las Vegas (~4.5h)</div>
+          <div class="ti-d">Percorso diretto. Arrivo in hotel ~20:00. Oppure stop a Williams, Arizona per una birra in un autentico western town lungo la Route 66 prima di rientrare.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">20:30</div>
+        <div class="ti-i" style="background:var(--purple-bg)">🏒</div>
+        <div class="ti-b">
+          <div class="ti-ti">🚨 Serata Sport — Golden Knights Playoff (possibile!)</div>
+          <div class="ti-d">Le partite casalinghe iniziano tipicamente alle <b>19:00-19:30 PT</b>. Se siete rientrati dal Canyon stanchi, valutate la capienza energetica. Il T-Mobile Arena è a 10 min a piedi dall'Aria. Biglietti playoff: $100-200/pp su StubHub/Ticketmaster — comprate subito dopo il 16-17 aprile.</div>
+          <div class="blk bw" style="margin-top:7px">
+            <div class="bk-t">📅 Il calendar playoff si sblocca il 16-17 aprile</div>
+            Mettiti un promemoria. I biglietti di playoff finiscono in ore. SeatGeek, StubHub, Ticketmaster. Game 2 (se VGK in casa) potrebbe essere esattamente il 20 aprile.
+          </div>
+          <div class="sep"></div>
+          <div class="ti-ti" style="margin-top:2px">🔄 Alternativa se NHL non disponibile o troppo stanchi</div>
+          <div class="og">
+            <button class="ob on" onclick="tog('a1',['a2','a3'],this)">🎰 Fremont Street</button>
+            <button class="ob" onclick="tog('a2',['a1','a3'],this)">🎭 Spettacolo</button>
+            <button class="ob" onclick="tog('a3',['a1','a2'],this)">🛁 Chill in hotel</button>
+          </div>
+          <div class="op show" id="a1">
+            <div class="blk ba">Old Vegas sul Fremont Street Experience — copertura LED, show gratuiti ogni ora, atmosfera anni '70. 15 min in auto dall'Aria. Nessun costo ingresso. Ottimo anche se siete stanchi — si sta in piedi all'aperto senza dover camminare troppo.</div>
+          </div>
+          <div class="op" id="a2">
+            <div class="blk ba">Blue Man Group (Luxor, ~$90), Penn &amp; Teller (Rio, ~$90), o Cirque "O" (Bellagio, ~$120). Iniziano verso le 19:30-20:00. Prenota in anticipo — la sera del lunedì ha ancora posti.</div>
+          </div>
+          <div class="op" id="a3">
+            <div class="blk ba">Dopo 13 ore di canyon e guida siete distrutti nel modo migliore. Pool bar dell'Aria, cocktail, cena leggera in hotel. Risparmia energia per i giorni del Google Next. Nessuna vergogna — è una scelta saggia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D2 Martedì 21 ===== -->
+  <div class="dc" id="d2">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Martedì 21 Aprile — Red Rock + Sphere 🌀</div>
+        <div class="ds">Mattina: Red Rock Canyon (auto) · Pomeriggio: Badge pickup · Sera: Wizard of Oz allo Sphere!</div>
+      </div>
+      <div class="badge" style="background:#292524;color:#fb923c">⚡ Misto</div>
+    </div>
+
+    <div class="blk bsp" style="margin-bottom:14px">
+      <div class="bk-t">🌀 CONFERMATO — Wizard of Oz allo Sphere, tutto aprile 2026</div>
+      Lo show è in programma per tutto il mese di aprile con proiezioni multiple giornaliere (11:00, 14:00, 17:00, <b>20:00</b>). Durata ~75 minuti + exhibit in Atrium. La replica delle <b>20:00</b> si abbina perfettamente al badge pickup pomeridiano. Biglietti da ~$139/pp su thesphere.com o SeatGeek. <b>Compra in anticipo — spesso sold out.</b> Il film è stato ricreato in 16K con AI di Google (Veo 2 + Imagen 3) — bello il collegamento con Google Next!
+    </div>
+
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">07:30</div>
+        <div class="ti-i" style="background:#0a2010">🚗</div>
+        <div class="ti-b">
+          <div class="ti-ti">🏔️ Red Rock Canyon National Conservation Area</div>
+          <div class="ti-d">30 minuti in auto a ovest dell'Aria. Il luogo più bello e spettacolare a portata di mano da Vegas. La Scenic Drive è un loop panoramico di 21 km a senso unico con viewpoint spettacolari sulle red rock formations. Aprile: temperatura ideale, 18-24°C, verdi dopo le piogge invernali.</div>
+          <div class="blk bw" style="margin-top:7px">
+            <div class="bk-t">⚠️ TIMED ENTRY PERMIT — prenotare in anticipo!</div>
+            Da ottobre a maggio la Scenic Drive richiede un <b>timed entry permit</b> (prenotazione obbligatoria su recreation.gov). Costo: $15 veicolo + $2 prenotazione. Prenota il prima possibile — i posti per aprile si esauriscono. Senza prenotazione non si accede alla Scenic Drive.
+          </div>
+          <span class="tag tc">$17 veicolo (prenotare su recreation.gov)</span>
+          <span class="tag tt">⏱️ 2-3 ore totali andata+ritorno+visita</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">10:30</div>
+        <div class="ti-i" style="background:var(--surface2)">☕</div>
+        <div class="ti-b">
+          <div class="ti-ti">Rientro + Colazione/Brunch americana</div>
+          <div class="ti-d">Rientro in hotel verso le 10:30-11:00. Brunch in un diner (pancakes, eggs, bacon). Oppure visita il <b>Seven Magic Mountains</b> sulla strada di ritorno — installazione artistica di boulder colorati stacked, 30 min a sud di Vegas, gratuito, molto fotogenico. 20 min fuori strada.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">14:30</div>
+        <div class="ti-i" style="background:#1a2f1a">🎫</div>
+        <div class="ti-b">
+          <div class="ti-ti">Badge Pickup — Google Next</div>
+          <div class="ti-d">2:30–6:00 PM · Customer Engagement Center aperto. Ritira badge, mappa, orientamento nel venue. Specialized programming per invitati — controlla le tue invitation.</div>
+          <div class="blk ba" style="margin-top:7px">
+            <div class="bk-t">🔄 PIANO B se salta il Customer Engagement</div>
+            Con la macchina: <b>Valley of Fire State Park</b> (34 min nord-est, formazioni rosse mozzafiato, petroglifi, $15/veicolo) oppure <b>Mount Charleston</b> (35 min nord-ovest, montagna a 3.600m, pini, temperatura 10°C più fresca di Vegas — sembra un altro mondo). Entrambi si fanno in mezza giornata.
+          </div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">19:15</div>
+        <div class="ti-i" style="background:var(--purple-bg)">🌀</div>
+        <div class="ti-b">
+          <div class="ti-ti">🌀 THE WIZARD OF OZ — MSG Sphere (replica 20:00)</div>
+          <div class="ti-d">Arriva allo Sphere almeno 45 minuti prima (le porte aprono 45 min prima per gli exhibit nell'Atrium). Lo Sphere è al Venetian, 10 min in auto dall'Aria o 20 min a piedi lungo lo Strip. Nessun late seating.</div>
+          <div class="blk bsp" style="margin-top:7px">
+            <div class="bk-t">🎬 L'esperienza</div>
+            75 minuti di immersione totale: 16K screen a 360°, spatial audio HOLOPLOT (i suoni si muovono nello spazio), effetti fisici (vento, vibrazioni, profumi, nebbia). La scena del tornado è crei da Magnopus con VFX specifici per la cupola. "Non stai guardando il film — stai dentro il film." Prodotto in collaborazione con Google AI.
+          </div>
+          <span class="tag tc">~$139-165/pp · thesphere.com</span>
+          <span class="tag th">🔥 Si esaurisce — compra ora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D3 Mer 22 ===== -->
+  <div class="dc" id="d3">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Mercoledì 22 Aprile — Opening Keynote</div>
+        <div class="ds">Google Next full day · Keynote · Expo · Happy Hour · Sera libera</div>
+      </div>
+      <div class="badge" style="background:var(--purple-bg);color:#c084fc">🎤 Google Next</div>
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">09:00</div>
+        <div class="ti-i" style="background:#1a2f1a">🎤</div>
+        <div class="ti-b">
+          <div class="ti-ti">Opening Keynote</div>
+          <div class="ti-d">9:00–10:30 AM · Keynote Overflow fino 11:00</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">11:00</div>
+        <div class="ti-i" style="background:#1a2f1a">🏛️</div>
+        <div class="ti-b">
+          <div class="ti-ti">Expo + Spotlights + Breakouts + Customer Engagement Center</div>
+          <div class="ti-d">Expo 9:00–18:00 · Sessions 11:00–18:00 · CEC 11:30–18:00. Priorità: sessioni AI/GCP Architecture, meet vendor partner, one-to-one col team Google nel CEC.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">16:30</div>
+        <div class="ti-i" style="background:#1a2f1a">🍻</div>
+        <div class="ti-b">
+          <div class="ti-ti">Welcome Happy Hour</div>
+          <div class="ti-d">4:30–6:00 PM · Networking ufficiale. Fondamentale per partner e ISV — non saltarlo.</div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="ti">
+        <div class="ti-t">20:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🌃</div>
+        <div class="ti-b">
+          <div class="ti-ti">Serata dopo l'Happy Hour — 3 opzioni</div>
+          <div class="og">
+            <button class="ob on" onclick="tog('s22a',['s22b','s22c'],this)">🌆 Strip &amp; Bellagio</button>
+            <button class="ob" onclick="tog('s22b',['s22a','s22c'],this)">🎭 Spettacolo</button>
+            <button class="ob" onclick="tog('s22c',['s22a','s22b'],this)">⛳ TopGolf</button>
+          </div>
+          <div class="op show" id="s22a">
+            <div class="blk ba">Passeggiata notturna Strip: Bellagio Fountains (gratis, spettacolari di notte), Cosmopolitan Chandelier Bar (3 livelli, cocktail ottimi), Park MGM, Caesar's Palace. <b>Non è "andare al casino"</b> — è vivere l'estetica di Las Vegas. Chi vuole può fermarsi a giocare una mano, ma è facoltativo. La High Roller (ruota panoramica 167m) è a 20 min a piedi, ~$25/pp la sera.</div>
+          </div>
+          <div class="op" id="s22b">
+            <div class="blk ba">Se preferite un'esperienza seduta: Cirque du Soleil "O" al Bellagio (~$110-150), MJ ONE al Mandalay Bay (~$80-120). Tutti inizio ~19:30-20:00. Prenotate online in anticipo.</div>
+          </div>
+          <div class="op" id="s22c">
+            <div class="blk ba">TopGolf Las Vegas (4627 Koval Ln, 10 min auto dall'Aria) — se non l'avete fatto il 21. Divertente con il gruppo, cibo e drink inclusi nella baia. Prenota su topgolf.com. ~$35-55/h per baia condivisa.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D4 Gio 23 ===== -->
+  <div class="dc" id="d4">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Giovedì 23 Aprile — Developer Keynote</div>
+        <div class="ds">Full day sessions · Dev Keynote 10:30 · Next at Night sera</div>
+      </div>
+      <div class="badge" style="background:var(--purple-bg);color:#c084fc">🎤 Google Next</div>
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">08:00</div>
+        <div class="ti-i" style="background:#1a2f1a">🏛️</div>
+        <div class="ti-b">
+          <div class="ti-ti">Expo + Spotlights + Breakouts + CEC</div>
+          <div class="ti-d">Badge Pickup aperto 7:00–21:00 · Expo 8:00–18:00 · CEC 9:00–17:30. Sessioni chiave per SA: GCP migrations, Vertex AI, Security/NIS2.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">10:30</div>
+        <div class="ti-i" style="background:#1a2f1a">🎤</div>
+        <div class="ti-b">
+          <div class="ti-ti">Developer Keynote — sessione tecnica fondamentale</div>
+          <div class="ti-d">10:30–11:45 AM. La sessione più densa di annunci tecnici dell'anno su GCP. Porta carta e penna. Gli annunci qui si trasformano in materiale presales per i prossimi 12 mesi.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">19:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🎉</div>
+        <div class="ti-b">
+          <div class="ti-ti">Next at Night — evento serale ufficiale Google</div>
+          <div class="ti-d">7:00–9:30 PM · Incluso nel pass. Google affitta tipicamente un venue spettacolare. Vestiti meglio del solito — è la serata sociale della conferenza.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D5 Ven 24 ===== -->
+  <div class="dc" id="d5">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Venerdì 24 Aprile — "That's a Wrap!" + Shopping</div>
+        <div class="ds">Google Next chiude ore 15 · Auto per shopping · Sera Strip</div>
+      </div>
+      <div class="badge" style="background:#292524;color:#fb923c">⚡ Misto</div>
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">08:30</div>
+        <div class="ti-i" style="background:#1a2f1a">🏛️</div>
+        <div class="ti-b">
+          <div class="ti-ti">Ultime sessioni Google Next</div>
+          <div class="ti-d">Spotlights + Expo + CEC 8:30–15:00. "That's a Wrap!" annunciato alle 15:00. Ultimi meeting, business card, follow-up.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">15:30</div>
+        <div class="ti-i" style="background:var(--gold-bg)">🛍️</div>
+        <div class="ti-b">
+          <div class="ti-ti">🛍️ Shopping — Tech + Golf con l'auto</div>
+          <div class="ti-d">Con la macchina puoi raggiungere facilmente più posti in sequenza:</div>
+          <div class="blk bi" style="margin-top:8px">
+            <div class="bk-t">🍎 Apple Store — Fashion Show Mall (5 min auto)</div>
+            3200 Las Vegas Blvd S. MacBook, iPhone, AirPods, iPad, accessori. Garanzia Apple internazionale attiva su quasi tutti i prodotti. Con EUR/USD ~1.08-1.12 risparmi in modo significativo rispetto ai prezzi italiani.
+          </div>
+          <div class="blk bi" style="margin-top:7px">
+            <div class="bk-t">⛳ Edwin Watts Golf (10-15 min auto)</div>
+            Completo di wedge Vokey, putter Scotty Cameron, abbigliamento Titleist/TaylorMade/Callaway. Prezzi USA tipicamente 20-30% sotto l'Italia. Porta le misure dei tuoi club.
+          </div>
+          <div class="blk bi" style="margin-top:7px">
+            <div class="bk-t">🏪 Las Vegas Premium Outlets South (15 min auto)</div>
+            Se vuoi abbigliamento sportivo, Nike, Under Armour, Polo Ralph Lauren, Calvin Klein a prezzi outlet.
+          </div>
+          <span class="tag tc">Budget shopping: ~$250-350</span>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">Sera</div>
+        <div class="ti-i" style="background:var(--surface2)">🌆</div>
+        <div class="ti-b">
+          <div class="ti-ti">Ultima serata di gruppo — Bellagio + Strip</div>
+          <div class="ti-d">Cena aziendale coperta. Dopo cena: passeggiata classica sullo Strip. Le fontane del Bellagio di notte sono uno degli spettacoli gratuiti più belli al mondo — se non le avete viste bene questa settimana, questa è l'ultima chance. Il Cosmopolitan ha i Chandelier Bar. <b>No, non si è obbligati a giocare</b> — molti si godono solo l'atmosfera e i drink. Chi vuole può fermarsi a una slot o al blackjack — ma è una libera scelta di ognuno.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D6 Sab 25 ===== -->
+  <div class="dc" id="d6">
+    <div class="dh">
+      <div class="dh-l">
+        <div class="dt">Sabato 25 Aprile — Golf + Volo Sera</div>
+        <div class="ds">LH 4353 · LAS 21:10 → FRA 26/04 17:10 · Transfer all'aeroporto 18:30</div>
+      </div>
+      <div class="badge" style="background:var(--green-bg);color:#86efac">⛳ Libero + ✈️</div>
+    </div>
+    <div class="blk bg" style="margin-bottom:14px">
+      <div class="bk-t">⛳ Logistica golf con auto propria: zero stress</div>
+      Tee time 7:00 → round finito ~12:30 → rientro in hotel ~13:00 con la macchina. Hai 5+ ore libere con il gruppo prima del transfer per l'aeroporto. Con l'auto, il transfer aeroporto è diretto, niente attese taxi o Uber sotto pressione.
+    </div>
+    <div class="tl">
+      <div class="ti">
+        <div class="ti-t">07:00</div>
+        <div class="ti-i" style="background:#0f2a1a">⛳</div>
+        <div class="ti-b">
+          <div class="ti-ti">⛳ OPZIONE A — Round mattutino (consigliato)</div>
+          <div class="ti-d">Aprile = stagione perfetta a Vegas (20-25°C, nessuna afa estiva). Scegli:</div>
+          <div class="og" style="margin-top:8px">
+            <button class="ob on" onclick="tog('g1',['g2','g3'],this)">🥇 Rio Secco</button>
+            <button class="ob" onclick="tog('g2',['g1','g3'],this)">🏔️ Paiute Wolf</button>
+            <button class="ob" onclick="tog('g3',['g1','g2'],this)">🌴 Angel Park</button>
+          </div>
+          <div class="op show" id="g1">
+            <div class="blk bi">
+              <b style="color:#e2e8f0">Rio Secco Golf Club</b> — Henderson, 20 min dall'Aria con l'auto. Rees Jones design, cambiamenti di quota drammatici, viste spettacolari sullo Strip. Ex-Top 100 Golf Digest Public. La Butch Harmon School of Golf è on-site. Condizioni eccellenti in aprile. Il top per un giocatore serio.
+              <br><span class="tag tc" style="margin-top:6px">~$150-180/pp · riosecco.com</span>
+            </div>
+          </div>
+          <div class="op" id="g2">
+            <div class="blk bi">
+              <b style="color:#e2e8f0">Paiute Wolf Course</b> — 25 min dall'Aria. Pete Dye design, puro deserto Nevada, niente case intorno, island green al 15° (replica Sawgrass 17). Il più difficile e spettacolare dei tre percorsi Paiute. Prenota con anticipo in alta stagione.
+              <br><span class="tag tc" style="margin-top:6px">~$160-200/pp · lasvegaspaiute.com</span>
+            </div>
+          </div>
+          <div class="op" id="g3">
+            <div class="blk bi">
+              <b style="color:#e2e8f0">Angel Park Mountain Course</b> — 15 min dall'Aria, Arnold Palmer design, struttura completa, due 18 buche. Il più accessibile. Twilight tee times più bassi se preferisci giocare al pomeriggio.
+              <br><span class="tag tc" style="margin-top:6px">~$110-140/pp mattutino · angelparkgolf.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">13:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🍔</div>
+        <div class="ti-b">
+          <div class="ti-ti">Pranzo + ritrovamento col gruppo</div>
+          <div class="ti-d">Rientro in hotel, doccia, pranzo insieme. Pomeriggio libero con i colleghi.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">09:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🎲</div>
+        <div class="ti-b">
+          <div class="ti-ti">OPZIONE B — Se golf non opportuno socialmente</div>
+          <div class="ti-d">Pool dell'Aria · Neon Museum (visita guidata ~$25/pp, 1.5h — storia di Vegas attraverso le insegne originali degli hotel demoliti, sorprendentemente bello) · Lake Mead (30 min auto, passeggiate panoramiche sul Colorado River) · Valley of Fire mattutino (se non fatto il 21).</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">14:00</div>
+        <div class="ti-i" style="background:var(--surface2)">🧳</div>
+        <div class="ti-b">
+          <div class="ti-ti">Checkout + bagagli in hotel</div>
+          <div class="ti-d">Check-out entro 12:00 (richiedi late checkout all'Aria). Lascia i bagagli in consegna. Ultimi acquisti mancanti.</div>
+        </div>
+      </div>
+      <div class="ti">
+        <div class="ti-t">18:30</div>
+        <div class="ti-i" style="background:#1e3a5f">✈️</div>
+        <div class="ti-b">
+          <div class="ti-ti">🚗 Transfer con auto propria → Harry Reid Airport T3</div>
+          <div class="ti-d">Con la macchina: ~20 min, diretto, zero attese. Riconsegna auto al terminal (verifica sede riconsegna con la società di noleggio — alcune sono fuori terminal con shuttle). Arriva 2.5h prima del volo internazionale.</div>
+          <div class="blk bi" style="margin-top:7px">
+            <div class="bk-t">📋 Dettaglio rientro</div>
+            <b>LH 4353</b> LAS 21:10 → FRA 26/04 17:10 (A330-300, 11h) · Scalo FRA ~5h · <b>LH 288</b> FRA 22:00 → BLQ 23:30. Ref: XOWQWL
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gite con auto -->
+  <div style="margin-top:28px; padding-top:22px; border-top:1px solid var(--border);">
+    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;">🚗 Con l'auto: le gite imperdibili nei dintorni</div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:14px;">Tutto quello che non potresti fare senza auto. Ottobre–Maggio = stagione perfetta per le gite naturalistiche attorno a Vegas.</div>
+    <div class="drive-row">
+      <div class="drive-card">
+        <div class="dc-dest">🔴 Red Rock Canyon</div>
+        <div class="dc-dist">30 min · ~21 km panoramico</div>
+        <div class="dc-note">Scenic Drive one-way con viewpoint su red rock formations. Hiking, fotografia. Richiede timed entry permit su recreation.gov (prenotare!).</div>
+        <div class="dc-badge" style="background:var(--green-bg);border:1px solid var(--green-border);color:#86efac">$15/veicolo + $2 prenotaz.</div>
+      </div>
+      <div class="drive-card">
+        <div class="dc-dest">🌋 Valley of Fire</div>
+        <div class="dc-dist">34 min · 40.000 acri</div>
+        <div class="dc-note">Arenaria rossa che sembra un altro pianeta. Petroglifi antichi, White Domes, Rainbow Vista. Il parco statale più bello del Nevada.</div>
+        <div class="dc-badge" style="background:var(--green-bg);border:1px solid var(--green-border);color:#86efac">$15/veicolo</div>
+      </div>
+      <div class="drive-card">
+        <div class="dc-dest">🏗️ Hoover Dam</div>
+        <div class="dc-dist">45 min · US-93 South</div>
+        <div class="dc-note">Diga da 221m, lago Mead, Bypass Bridge gratuito per le foto. Visita power plant interna opzionale. Perfetto stop en-route per il Canyon.</div>
+        <div class="dc-badge" style="background:var(--blue-bg);border:1px solid var(--blue-border);color:#93c5fd">$0 ponte · $30 power plant</div>
+      </div>
+      <div class="drive-card">
+        <div class="dc-dest">⛰️ Mount Charleston</div>
+        <div class="dc-dist">35 min · 3.600m slm</div>
+        <div class="dc-note">Da 35°C in città a 20°C tra i pini. Sembra di teletrasportarsi in montagna. Hiking, aria fresca, viste panoramiche. Ingresso gratuito.</div>
+        <div class="dc-badge" style="background:var(--green-bg);border:1px solid var(--green-border);color:#86efac">Gratuito</div>
+      </div>
+      <div class="drive-card">
+        <div class="dc-dest">🎨 Seven Magic Mountains</div>
+        <div class="dc-dist">30 min · US-15 South</div>
+        <div class="dc-note">Installazione artistica di boulder colorati stacked 9 metri. Molto instagrammabile, sorprendente nel mezzo del Mojave. Tappa veloce (30 min).</div>
+        <div class="dc-badge" style="background:var(--green-bg);border:1px solid var(--green-border);color:#86efac">Gratuito</div>
+      </div>
+      <div class="drive-card">
+        <div class="dc-dest">🏜️ Zion National Park</div>
+        <div class="dc-dist">2.5h · Utah</div>
+        <div class="dc-note">Pareti di arenaria rossa alte 600m. Canyon Overlook Trail (facile, 45 min). Richiede una giornata intera — da valutare se salta un giorno di Google Next.</div>
+        <div class="dc-badge" style="background:var(--gold-bg);border:1px solid var(--gold-border);color:#fde047">$35/veicolo + $100/pp non-US</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-note">
+    <div class="sn-t">📌 Checklist pre-partenza — cose da fare ORA</div>
+    <ul>
+      <li>ESTA compilato (obbligatorio, esta.cbp.dhs.gov — serve giorni prima)</li>
+      <li>Prenotare auto noleggio (ritiro T3 Harry Reid, riconsegna stessa sede)</li>
+      <li>Prenotare Wizard of Oz Sphere per il 21 aprile 20:00 su thesphere.com</li>
+      <li>Prenotare timed entry permit Red Rock Canyon su recreation.gov per il 21 aprile (si esaurisce!)</li>
+      <li>Prenotare tour Grand Canyon South Rim (o guidare in auto propria — consigliato)</li>
+      <li>Dal 16-17 aprile: monitorare bracket NHL playoff e comprare biglietti Golden Knights</li>
+      <li>Prenotare tee time golf 25 aprile (Rio Secco: riosecco.com, apertura prenotazioni 30gg prima)</li>
+      <li>Patente internazionale per guida USA (se non ce l'hai, richiedi in comune)</li>
+      <li>Google Maps offline: scarica Nevada + Arizona + Utah prima di partire</li>
+      <li>Check-in online LH 289 apre 23h prima (mattina del 18 aprile)</li>
+    </ul>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  ✈️ Las Vegas Google Next 2026 · Fabio Monti &amp; Colleghi · v2 con Auto a Noleggio<br>
+  Budget attività stimato ~$860 · Aggiornato Marzo 2026
+</div>
+
+<script>
+function sd(n){
+  var cards=document.querySelectorAll('.dc');
+  var btns=document.querySelectorAll('.nb');
+  cards.forEach(function(c,i){c.classList.toggle('on',i===n);});
+  btns.forEach(function(b,i){b.classList.toggle('on',i===n);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(show,hides,btn){
+  document.getElementById(show).classList.add('show');
+  hides.forEach(function(id){document.getElementById(id).classList.remove('show');});
+  btn.closest('.og').querySelectorAll('.ob').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
