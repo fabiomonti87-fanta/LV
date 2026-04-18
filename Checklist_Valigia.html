@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Las Vegas 2026 · Fabio Monti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2ec;
+  --card: #ffffff;
+  --border: #e0dbd0;
+  --border2: #c8c0b0;
+  --text: #1a1a1a;
+  --text2: #3d3830;
+  --muted: #7a7060;
+  --dim: #a09888;
+  --gold: #b87a00;
+  --gold-bg: #fdf6e3;
+  --gold-border: #dfc070;
+  --gold-text: #7a4f00;
+  --green: #1a7a40;
+  --green-bg: #edf7f0;
+  --green-border: #7dd0a0;
+  --green-text: #0d4d28;
+  --green-done: #e8f5ee;
+  --red: #c0392b;
+  --red-bg: #fdf0ee;
+  --red-border: #e8a090;
+  --red-text: #7a1f18;
+  --blue: #1a5fa0;
+  --blue-bg: #edf4fc;
+  --blue-border: #90c0e8;
+  --blue-text: #0d3a64;
+  --purple: #6a3d9a;
+  --purple-bg: #f5f0fc;
+  --purple-border: #c0a0e0;
+  --orange-bg: #fef5ed;
+  --orange-border: #f0c090;
+  --orange-text: #8a4500;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; }
+
+.hero {
+  background: linear-gradient(135deg, #1a1208 0%, #2d2010 50%, #1a1208 100%);
+  padding: 36px 20px 30px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(200,134,10,.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #c8860a; margin-bottom: 10px; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 6px; }
+.hero h1 span { color: #f0c040; }
+.hero-sub { font-size: 13px; color: #a09080; margin-bottom: 20px; }
+.hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-pill { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 5px 13px; font-size: 11px; font-weight: 600; color: #d0c8b8; }
+.hero-pill b { color: #f0d898; }
+
+.progress-wrap { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.progress-inner { max-width: 860px; margin: 0 auto; }
+.prog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.prog-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.prog-num { font-size: 13px; font-weight: 700; color: var(--gold-text); }
+.prog-track { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); border-radius: 99px; transition: width .4s ease; }
+
+.tabs-wrap { background: var(--card); border-bottom: 2px solid var(--border); }
+.tabs-inner { max-width: 860px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 4px; }
+.tab-btn { padding: 14px 18px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; transition: all .18s; }
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.on { color: var(--gold-text); border-bottom-color: var(--gold); }
+
+.main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+.tab-panel { display: none; }
+.tab-panel.on { display: block; animation: fadeup .2s ease; }
+@keyframes fadeup { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:translateY(0) } }
+
+.alert { border-radius: 10px; padding: 13px 16px; margin-bottom: 20px; font-size: 12.5px; line-height: 1.6; border-left: 4px solid; }
+.alert-title { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.a-red { background: var(--red-bg); border-color: var(--red); color: var(--red-text); }
+.a-red .alert-title { color: var(--red); }
+.a-gold { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-text); }
+.a-gold .alert-title { color: var(--gold); }
+
+.bag-header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.bh-icon { font-size: 26px; flex-shrink: 0; }
+.bh-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+.bh-sub { font-size: 11px; font-weight: 600; margin-top: 2px; opacity: .75; }
+.bh-stiva { background: var(--green-bg); border: 1px solid var(--green-border); }
+.bh-stiva .bh-name { color: var(--green-text); }
+.bh-stiva .bh-sub { color: var(--green); }
+.bh-carry { background: var(--blue-bg); border: 1px solid var(--blue-border); }
+.bh-carry .bh-name { color: var(--blue-text); }
+.bh-carry .bh-sub { color: var(--blue); }
+.bh-zaino { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+.bh-zaino .bh-name { color: var(--gold-text); }
+.bh-zaino .bh-sub { color: var(--gold); }
+
+.section { margin-bottom: 24px; }
+.section-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px 10px 0 0; border-bottom: 2px solid var(--border2); }
+.sec-emoji { font-size: 17px; }
+.sec-title { font-weight: 700; font-size: 14px; color: var(--text); }
+.sec-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.sec-count { margin-left: auto; font-size: 11px; font-weight: 700; background: var(--bg); border: 1px solid var(--border); border-radius: 99px; padding: 2px 10px; color: var(--muted); flex-shrink: 0; }
+.sec-count.done-all { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+
+.checklist { background: var(--card); border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; }
+
+.ci { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background .15s; }
+.ci:last-child { border-bottom: none; }
+.ci:hover:not(.done) { background: #faf8f4; }
+.ci.done { background: var(--green-done); }
+.ci.done:hover { background: #dff0e6; }
+.ci.urgent:not(.done) { background: var(--red-bg); border-left: 3px solid var(--red); padding-left: 13px; }
+.ci.urgent:not(.done):hover { background: #fce8e5; }
+.ci.warn:not(.done) { background: var(--gold-bg); border-left: 3px solid var(--gold); padding-left: 13px; }
+
+.ci-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border2); background: #fff; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; transition: all .15s; }
+.ci:hover:not(.done) .ci-box { border-color: var(--gold); }
+.ci.done .ci-box { background: var(--green); border-color: var(--green); }
+.ci.urgent:not(.done) .ci-box { border-color: var(--red); }
+
+.ci-content { flex: 1; min-width: 0; }
+.ci-title { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.45; }
+.ci.done .ci-title { text-decoration: line-through; color: var(--muted); }
+.ci.done .ci-note { color: var(--dim); }
+.ci-note { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.6; }
+.ci-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+
+.tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 4px; }
+.t-urgent { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-text); }
+.t-now { background: var(--orange-bg); border: 1px solid var(--orange-border); color: var(--orange-text); }
+.t-free { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green-text); }
+.t-link { background: var(--blue-bg); border: 1px solid var(--blue-border); color: var(--blue-text); }
+.t-med { background: var(--purple-bg); border: 1px solid var(--purple-border); color: var(--purple); }
+.t-info { background: var(--bg); border: 1px solid var(--border2); color: var(--muted); }
+
+.divider { display: flex; align-items: center; gap: 10px; margin: 20px 0 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+footer { text-align: center; padding: 20px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); background: var(--card); margin-top: 20px; }
+footer a.notion-link { color: var(--blue-text); text-decoration: none; font-weight: 700; border-bottom: 1px dashed var(--blue-border); }
+footer a.notion-link:hover { color: var(--blue); }
+
+.notion-banner { background: linear-gradient(135deg, #f0ebe2 0%, #fbf7ee 100%); border-bottom: 1px solid var(--gold-border); padding: 14px 20px; }
+.notion-banner-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.notion-banner-icon { font-size: 22px; flex-shrink: 0; }
+.notion-banner-text { flex: 1; min-width: 180px; font-size: 12.5px; color: var(--gold-text); line-height: 1.5; }
+.notion-banner-text b { color: #5a3800; }
+.notion-banner-btn { background: #1a1208; color: #fdf6e3; text-decoration: none; padding: 9px 16px; border-radius: 7px; font-size: 12px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; transition: background .15s, transform .15s; display: inline-flex; align-items: center; gap: 6px; }
+.notion-banner-btn:hover { background: #2d2010; transform: translateY(-1px); }
+
+@media(max-width:560px) {
+  .hero h1 { font-size: 28px; }
+  .tab-btn { padding: 12px 12px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✈ Las Vegas · Google Cloud Next 2026</div>
+    <h1>Checklist <span>Completa</span></h1>
+    <div class="hero-sub">Fabio Monti · 19–26 Aprile · Aria Resort · Partenza BLQ 06:15</div>
+    <div class="hero-pills">
+      <div class="hero-pill">Volo <b>11h 45m</b></div>
+      <div class="hero-pill">Notti <b>7 (1 Kanab)</b></div>
+      <div class="hero-pill">Auto <b>Alamo</b></div>
+      <div class="hero-pill">Canyon <b>20 Apr</b></div>
+      <div class="hero-pill">Golf <b>24 Apr 14:15</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="notion-banner">
+  <div class="notion-banner-inner">
+    <div class="notion-banner-icon">🔗</div>
+    <div class="notion-banner-text">
+      <b>La checklist è ora sincronizzata su Notion</b> — editabile da mobile, con filtri per priorità/tab e stato persistente. Questa pagina resta come <b>backup offline</b>: le spunte salvate qui non si sincronizzano con Notion.
+    </div>
+    <a class="notion-banner-btn" href="https://www.notion.so/34627191724881b7bfede7b2a485d47c" target="_blank" rel="noopener">Apri su Notion →</a>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="prog-header">
+      <span class="prog-label">Progresso</span>
+      <span class="prog-num" id="prog-text">0 / 0</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn on" onclick="showTab('pre',this)">📋 Prima di partire</button>
+    <button class="tab-btn" onclick="showTab('stiva',this)">🧳 Valigia stiva</button>
+    <button class="tab-btn" onclick="showTab('carry',this)">👜 Bagaglio a mano</button>
+    <button class="tab-btn" onclick="showTab('zaino',this)">🎒 Zaino da giorno</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══ TAB: PRIMA DI PARTIRE ═══ -->
+<div class="tab-panel on" id="tab-pre">
+  <div class="alert a-red">
+    <div class="alert-title">🚨 Priorità assoluta — fai queste SUBITO</div>
+    ESTA (può richiedere giorni) · Antelope Canyon booking (si esaurisce settimane prima) · Valley of Fire permit · Lettera medica inglese per Fastjekt · Contatto operatore canyon per deroga · Patente internazionale ACI
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">📄</span><div><div class="sec-title">Documenti e autorizzazioni</div><div class="sec-sub">Tutto ciò che serve per entrare negli USA e guidare legalmente</div></div><div class="sec-count" id="cnt-doc">0/0</div></div>
+    <div class="checklist" id="sec-doc">
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Compilare ESTA — autorizzazione ingresso USA</div><div class="ci-note">Obbligatorio per tutti i cittadini UE. Sito ufficiale: <strong>esta.cbp.dhs.gov</strong> — costo $21, pagamento carta. Può richiedere fino a 72h. Stampa o salva il numero di approvazione. Valido 2 anni.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-link">esta.cbp.dhs.gov</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Verificare validità passaporto (scadenza dopo 26 ottobre 2026)</div><div class="ci-note">Deve essere valido almeno 6 mesi oltre il rientro. Controlla fisicamente adesso. Se scade prima: rinnovo urgente in questura.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Richiedere patente internazionale all'ACI</div><div class="ci-note">Si fa in un giorno: 2 foto tessera + patente italiana + €10. Alamo potrebbe chiederla. Protezione legale in caso di incidente. Vivamente consigliata.</div><div class="ci-tags"><span class="tag t-now">Fai questa settimana</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Foto digitale di tutti i documenti su Google Drive</div><div class="ci-note">Passaporto, ESTA, patenti, carta di credito, codice fiscale. Se perdi il portafogli hai tutto accessibile. Lascia copia cartacea anche a casa.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Salvare conferme prenotazioni offline (PDF o screenshot)</div><div class="ci-note">Volo (ref. XOWQWL) · Auto Alamo (conf. 2104386806) · Golf (conf. ProxCXPJCyHJ) · Holiday Inn Kanab · Antelope Canyon. Indispensabili nei canyon senza segnale.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">💉</span><div><div class="sec-title">Fastjekt e documentazione medica</div><div class="sec-sub">Punto critico — gestiscilo con largo anticipo rispetto alla partenza</div></div><div class="sec-count" id="cnt-med">0/0</div></div>
+    <div class="checklist" id="sec-med">
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">🚫 Problema canyon: NO BAGS + Fastjekt — richiede soluzione pianificata</div><div class="ci-note">Al canyon nessuna borsa. Il Fastjekt deve stare in <strong>tasca pantalone laterale profonda (~16cm)</strong>. Servono: pantaloni cargo adatti + lettera medica in inglese + conferma scritta dall'operatore. Risolvi tutto prima di partire.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Lettera del medico in inglese per il Fastjekt (2 copie)</div><div class="ci-note">Testo: <em>"This patient suffers from severe allergy and must carry an epinephrine auto-injector (Fastjekt) at all times. This device is medically necessary."</em> — su carta intestata, firma e timbro. Serve per TSA, aeroporto e canyon.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Contattare operatore Antelope Canyon per deroga dispositivo medico</div><div class="ci-note">Email all'operatore (Mile Marker 302, Hwy 98, Page AZ): spiegare che devi portare un dispositivo medico salvavita in tasca. Chiedi conferma scritta. Porta la risposta stampata il giorno del tour.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare pantaloni cargo con tasca laterale profonda (~16cm)</div><div class="ci-note">Quechua MH500 Decathlon o simili. Prova con il Fastjekt vero prima di partire per verificare che ci stia completamente senza sporgere. Questi sono i pantaloni del canyon day e Valley of Fire.</div><div class="ci-tags"><span class="tag t-now">Compra subito</span><span class="tag t-med">Per Fastjekt</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Verificare scorte Fastjekt (minimo 2) e date di scadenza</div><div class="ci-note">Uno in uso, uno di riserva. Controlla la scadenza di entrambi. Negli USA si chiama EpiPen — non comprarlo lì, parti con scorta adeguata.</div><div class="ci-tags"><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Verificare copertura assicurazione sanitaria USA</div><div class="ci-note">I costi ospedalieri americani sono altissimi: un'ambulanza può costare $3.000-5.000. Verifica assicurazione personale o aziendale Dinova. Alcune carte di credito premium coprono i viaggi.</div><div class="ci-tags"><span class="tag t-now">Verifica</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🎫</span><div><div class="sec-title">Prenotazioni da fare o verificare</div><div class="sec-sub">Alcune si esauriscono settimane prima — non rimandare</div></div><div class="sec-count" id="cnt-book">0/0</div></div>
+    <div class="checklist" id="sec-book">
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Prenotare Upper Antelope Canyon (20 aprile, check-in entro 12:05)</div><div class="ci-note">Mile Marker 302, Highway 98, Page AZ. Operatore Navajo — si esaurisce settimane prima. Salva voucher offline. Ricorda: <strong>nessuna borsa</strong> — solo telefono in mano.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-link">antelopecanyon.com</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Prenotare Valley of Fire Timed Entry Permit (21 aprile ~10:00)</div><div class="ci-note">Da ottobre a maggio: prenotazione obbligatoria su recreation.gov. $15/veicolo + $2 di prenotazione. I slot mattutini si esauriscono rapidamente.</div><div class="ci-tags"><span class="tag t-urgent">Urgente</span><span class="tag t-link">recreation.gov</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Prenotare Wizard of Oz allo Sphere (mer 22 sera, ore 20:00)</div><div class="ci-note">Biglietti da ~$139/pp. Molte date sold out. Porte aprono 45 min prima, nessun ritardo. Esperienza 16K con effetti fisici prodotta con Google AI.</div><div class="ci-tags"><span class="tag t-now">Fai presto</span><span class="tag t-link">thesphere.com</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Verificare conferma golf Angel Park (24 aprile 14:15)</div><div class="ci-note">Conf. <strong>ProxCXPJCyHJ</strong>, $244 già pagato. Include cart, GPS, mazze, 6 palline e pratica. Verifica arrivo mail di conferma.</div><div class="ci-tags"><span class="tag t-free">Già pagato ✓</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Dal 16-17 aprile: monitorare bracket playoff Golden Knights</div><div class="ci-note">Il calendario playoff NHL si definisce il 15-16 aprile. Se VGK home game il 20 aprile: biglietti su StubHub/Ticketmaster subito — finiscono in ore. T-Mobile Arena è a 10 min a piedi dall'Aria.</div><div class="ci-tags"><span class="tag t-now">Promemoria 16 apr</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Prenotare poligono di tiro (sera 24 aprile)</div><div class="ci-note">The Range 702 (therange702.com) o Machine Guns Vegas. Prenota 2-3 giorni prima. Obbligatorio documento d'identità per legge USA.</div><div class="ci-tags"><span class="tag t-link">therange702.com</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">📱</span><div><div class="sec-title">Tecnologia e connettività</div><div class="sec-sub">App, eSIM, mappe offline, download per il volo</div></div><div class="sec-count" id="cnt-tech">0/0</div></div>
+    <div class="checklist" id="sec-tech">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Installare eSIM Airalo — NON attivare prima dell'arrivo a LAS</div><div class="ci-note">Mail "Access your eSIM from Dinova SRL" → log-in mail aziendale → Install → QR code. Attivazione solo all'atterraggio a Las Vegas: i 7 giorni partono dall'attivazione.</div><div class="ci-tags"><span class="tag t-now">Installa ora, attiva a LAS</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Scaricare Google Maps offline — Nevada + Arizona + Utah</div><div class="ci-note">Google Maps → profilo → Mappe offline. Scarica 3 zone: Nevada, Arizona settentrionale (Page/Canyon), Utah meridionale (Kanab). Fondamentale: nei canyon non c'è segnale. ~1-2GB.</div><div class="ci-tags"><span class="tag t-urgent">Indispensabile</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Scaricare contenuti offline per il volo (11h 45m)</div><div class="ci-note">Netflix/Prime/Disney+: 2-3 film + episodi. Il WiFi Discover Airlines A330-300 è inaffidabile. Spotify offline. Podcast: 4-5 episodi lunghi. Pianifica 8-9h di contenuto. Fai il download la sera prima con WiFi veloce.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Scaricare app Google Cloud Next</div><div class="ci-note">App Store / Play Store. Programma sessioni, filtri, calendario, navigazione Mandalay Bay Convention Center. Login con account Google aziendale.</div><div class="ci-tags"><span class="tag t-link">App Store / Play Store</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Caricare tutti i device la notte prima (18 aprile)</div><div class="ci-note">iPhone, laptop, powerbank, AirPods/cuffie, smartwatch. Metti tutto in carica simultanea. Porta tutti i cavi nel bagaglio a mano — mai in stiva.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🏠</span><div><div class="sec-title">Logistica, acquisti e casa</div><div class="sec-sub">Cose da fare e comprare prima di partire da Bologna</div></div><div class="sec-count" id="cnt-home">0/0</div></div>
+    <div class="checklist" id="sec-home">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Avvisare la banca — uso carta all'estero USA</div><div class="ci-note">Alcune banche italiane bloccano le carte per transazioni USA "inusuali". Chiama o usa l'app e comunica le date. Chiedi anche le commissioni per transazioni in dollari e prelievi ATM USA.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Cambiare €150-200 in dollari USA</div><div class="ci-note">Ufficio cambio specializzato in centro (mai aeroporto o banca: tassi pessimi). I dollari servono per mance (18-20% ristorante, $1-2 bar, $5-10 guida canyon), parcheggi, piccole spese.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare adattatore di corrente USA (tipo A/B, con USB-A e USB-C)</div><div class="ci-note">Le prese USA hanno spine piatte. L'Aria ha USB nel comodino per telefono/tablet, ma per il laptop ti serve l'adattatore. €10-15 su Amazon.</div><div class="ci-tags"><span class="tag t-now">Compra online</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare biglietti da visita Dinova aggiornati (50 pezzi)</div><div class="ci-note">Verifica che siano aggiornati con ruolo attuale, mail e telefono. Vistaprint o Canva Print: consegna in 3-5 giorni. In alternativa: LinkedIn QR code come backup digitale.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare crema solare SPF 50 (grande + formato 100ml per bagaglio a mano)</div><div class="ci-note">Il sole del deserto in aprile è aggressivo — sei in quota e l'aria secca non segnala l'intensità. Usala al canyon, Horseshoe Bend, Valley of Fire e sul campo da golf.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare scarpe da hiking leggere (canyon + Valley of Fire)</div><div class="ci-note">Suola grip, chiuse, mid-cut. Non sneaker da città: il terreno è sabbioso e irregolare. <strong>Indossale qualche giorno prima</strong> — non partire con scarpe mai indossate.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Comprare melatonina 1-3mg (per jet lag prima sera)</div><div class="ci-note">Senza ricetta in farmacia. Prendi 1-3mg la prima sera a Las Vegas verso le 22:00 locali. Non è un sonnifero — regola il ritmo circadiano. Efficacissima con 9h di fuso.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Preparare snack per il canyon day (sera del 19 aprile)</div><div class="ci-note">Nel canyon e a Horseshoe Bend non si trova cibo. Barrette energetiche, mix frutta secca, crackers. Porta 1.5L d'acqua a testa — riempi le borracce in hotel prima di partire alle 06:00.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Check-in online LH 289 — apre mattina del 18 aprile (23h prima)</div><div class="ci-note">Fallo subito quando apre per scegliere il posto migliore. Salva la carta di imbarco sul telefono + copia cartacea backup.</div><div class="ci-tags"><span class="tag t-now">Promemoria 18 aprile mattina</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB: VALIGIA STIVA ═══ -->
+<div class="tab-panel" id="tab-stiva">
+  <div class="bag-header bh-stiva"><div class="bh-icon">🧳</div><div><div class="bh-name">Valigia da stiva</div><div class="bh-sub">Max 23 kg · BLQ→FRA→LAS · No batterie litio · No liquidi >100ml non imballati</div></div></div>
+  <div class="alert a-gold"><div class="alert-title">💡 Strategia</div>7 notti, clima variabile (22-28°C giorno, 10-15°C sera a Kanab). Scarpe e cosmetici in basso, vestiti arrotolati sopra. Chiudi i cosmetici in sacchetti Ziplock per prevenire perdite durante la pressurizzazione.</div>
+
+  <div class="divider">Abbigliamento</div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">👔</span><div><div class="sec-title">Vestiti — 4 contesti</div><div class="sec-sub">Canyon · Google Next · eventi serali · golf</div></div><div class="sec-count" id="cnt-cloth">0/0</div></div>
+    <div class="checklist" id="sec-cloth">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">5-6 T-shirt e polo (mix casual + smart)</div><div class="ci-note">3 t-shirt casual per canyon e giornate libere. 2-3 polo o camicie per Google Next, eventi serali, casino. Colori neutri (navy, grigio, bianco). Include 1 maglietta tecnica da palestra.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">2 pantaloni (jeans scuro + chino chiaro)</div><div class="ci-note">Il jeans scuro va per Awards, casino, Next at Night. Evita jeans sgualciti o scoloriti per gli eventi aziendali.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Pantaloni da trekking con tasca laterale profonda</div><div class="ci-note">Canyon day (20 apr) e Valley of Fire (21 apr). Devono contenere il Fastjekt in tasca. Quechua MH500 o simili.</div><div class="ci-tags"><span class="tag t-med">Obbligatori per Fastjekt</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Outfit golf — polo + pantaloncino (24 aprile Angel Park)</div><div class="ci-note">Polo con colletto + pantaloncino golf (no shorts da spiaggia, no jeans). Dress code standard Angel Park. 24°C in aprile.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Outfit smart casual per Partner Awards (21 aprile sera)</div><div class="ci-note">Il momento più importante come immagine professionale. Camicia di qualità + chinos + scarpe chiuse. Ritiri un premio davanti a Google e ai top partner europei EMEA.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Felpa leggera (serate + casino)</div><div class="ci-note">I casino Vegas sono condizionati aggressivamente per tenerti sveglio. La sera a Kanab fa 10-12°C. Una felpa sottile risolve entrambi i problemi.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">2 costumi da bagno</div><div class="ci-note">Aria ha 3 piscine esterne aperte in aprile. Due costumi: mentre uno asciuga usi l'altro. Si asciugano lentamente nell'aria condizionata dell'hotel.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Biancheria intima (9 pezzi) + calze (7 normali + 3 da trekking)</div><div class="ci-note">7 giorni + 2 di riserva. Le calze da trekking proteggono meglio dalla sabbia e dalle vesciche nei canyon. Calze normali per Google Next e serate.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">2 set abbigliamento palestra (t-shirt tecnica + pantaloncini)</div><div class="ci-note">La palestra Aria Fit è aperta 24h e fornisce asciugamani. Le stesse scarpe da ginnastica che usi per camminare vanno bene.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Cappello a tesa larga (canyon + golf)</div><div class="ci-note">Indispensabile: sole del deserto a mezzogiorno è brutale. Il cappellino da baseball non protegge orecchie e collo. Usalo anche sui 18 buche del 24 aprile.</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider">Scarpe</div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">👟</span><div><div class="sec-title">Scarpe — massimo 3 paia</div><div class="sec-sub">Pesano: pianifica con attenzione</div></div><div class="sec-count" id="cnt-shoes">0/0</div></div>
+    <div class="checklist" id="sec-shoes">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Scarpe da hiking leggere (canyon + Valley of Fire)</div><div class="ci-note">Suola con grip, chiuse, mid-cut preferibilmente. Metti i calzini dentro per risparmiare spazio. Non sostituibili con le sneaker normali sul terreno sabbioso irregolare dei canyon.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Sneaker pulite (Google Next + serate + Strip)</div><div class="ci-note">Indossale in aereo per non occupare spazio in valigia. Devono essere pulite e presentabili per il convention center e il casino.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Ciabatte leggere (piscina + corridoi hotel)</div><div class="ci-note">Pieghevoli, occupano poco. L'Aria fornisce pantofole ma sottilissime. Utili per la piscina e in camera di notte.</div></div></div>
+    </div>
+  </div>
+
+  <div class="divider">Cosmetici e accessori</div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🧴</span><div><div class="sec-title">Cosmetici e accessori vari</div><div class="sec-sub">Formati >100ml in stiva — sigilla tutto in sacchetti Ziplock</div></div><div class="sec-count" id="cnt-cos">0/0</div></div>
+    <div class="checklist" id="sec-cos">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Shampoo, balsamo e bagno schiuma (formato medio)</div><div class="ci-note">L'Aria fornisce prodotti di qualità media. Se sei selettivo, porta i tuoi. Chiudi in sacchetto Ziplock.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Dopobarba + rasoio</div><div class="ci-note">Rasoio a lamette: lame in stiva, manico in cabina. Rasoio elettrico con batteria: tecnicamente in cabina, ma la maggior parte dei controlli lo lascia in stiva se spento e riposto.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Crema solare SPF 50 formato grande (200-300ml)</div><div class="ci-note">Il formato grande in stiva. Porta anche un formato 100ml nel bagaglio a mano per il canyon day — applica prima di uscire dall'hotel alle 06:00.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Medicinali personali (antidolorifici, antistaminici, stomaco)</div><div class="ci-note">Tachipirina 1000mg · antistaminico (polvere del canyon) · qualcosa per lo stomaco (cibo americano ricco + jet lag). Possono stare sia in stiva che in cabina.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Kit primo soccorso mini (6-8 cerotti, garze, disinfettante gel)</div><div class="ci-note">Sul terreno irregolare dei canyon è normale procurarsi qualche vescica o piccolo taglio. Peso e volume minimi, utilità massima.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Sacchetti Ziplock assortiti (8-10 pezzi)</div><div class="ci-note">Per cosmetici in stiva, documenti al canyon (la sabbia entra ovunque), separare bagnato da asciutto, tenere mance separate. Peso zero, utilità enorme.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Lucchetto TSA-approved</div><div class="ci-note">I lucchetti normali vengono tagliati dalla dogana USA. Quelli TSA-approved hanno un sistema universale che permette ai doganieri di aprire senza rompere nulla. Cerca "TSA lock" su Amazon: €8-12.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Buste extra per acquisti e sporchi al rientro</div><div class="ci-note">Al rientro avrai vestiti usati, scarpe piene di sabbia e acquisti (Apple, attrezzatura golf). Un paio di buste grandi permettono di separare pulito/sporco e portare acquisti extra.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB: BAGAGLIO A MANO ═══ -->
+<div class="tab-panel" id="tab-carry">
+  <div class="bag-header bh-carry"><div class="bh-icon">👜</div><div><div class="bh-name">Bagaglio a mano — cappelliera</div><div class="bh-sub">Max 8 kg · 55×40×23 cm Lufthansa · Tutto ciò che non puoi permetterti di perdere</div></div></div>
+  <div class="alert a-red"><div class="alert-title">⚠️ Regola fondamentale</div>Documenti originali, Fastjekt, laptop, powerbank (solo in cabina per legge IATA), medicinali vitali, tutti i cavi. La stiva raramente si perde — ma la cappelliera è sempre con te.</div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">📄</span><div><div class="sec-title">Documenti e oggetti insostituibili</div><div class="sec-sub">Se li perdi, il viaggio si complica enormemente</div></div><div class="sec-count" id="cnt-docs2">0/0</div></div>
+    <div class="checklist" id="sec-docs2">
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Passaporto originale — MAI in stiva</div><div class="ci-note">Sempre in bagaglio a mano o addosso. Custodia morbida per proteggere il chip RFID. Necessario fisicamente all'ingresso dogana USA.</div><div class="ci-tags"><span class="tag t-urgent">Mai in stiva</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Fastjekt (x2) + lettera medica inglese — tasca frontale accessibile</div><div class="ci-note">Mai in stiva. Deve essere raggiungibile in 5 secondi senza svuotare lo zaino. La lettera medica nello stesso posto. In volo → bagaglio a mano. Al canyon → tasca pantalone.</div><div class="ci-tags"><span class="tag t-urgent">Mai in stiva</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Carta di imbarco digitale + copia cartacea backup</div><div class="ci-note">Lufthansa accetta il digitale, ma la copia cartacea è salvavita se il telefono muore alla dogana USA dove i controlli sono lenti.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Patente italiana + patente internazionale</div><div class="ci-note">Nel portafogli. Le userai il 19 aprile per ritirare l'auto Alamo. Non in stiva.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Portafogli: carta di credito + €100 in dollari + tessera sanitaria</div><div class="ci-note">Tieni i dollari in una tasca separata dal portafogli — se perdi il portafogli hai ancora il cash di emergenza.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Stampa conferme prenotazioni principali</div><div class="ci-note">Alamo (2104386806) · Antelope Canyon · Valley of Fire permit · Golf (ProxCXPJCyHJ) · Holiday Inn Kanab. Indispensabile nei canyon senza segnale.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">💻</span><div><div class="sec-title">Tecnologia — sempre in cabina</div><div class="sec-sub">Rischio furto, freddo e urti in stiva</div></div><div class="sec-count" id="cnt-elec">0/0</div></div>
+    <div class="checklist" id="sec-elec">
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Laptop — MAI in stiva</div><div class="ci-note">Al controllo sicurezza: estrailo e mettilo in vassoio separato prima che te lo chiedano. Indispensabile al Google Next per note, codelab, demo. Mettilo in sleeve protettiva.</div><div class="ci-tags"><span class="tag t-urgent">Mai in stiva</span></div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Powerbank — SOLO in cabina (norma IATA, senza eccezioni)</div><div class="ci-note">Per legge internazionale: mai in stiva o viene sequestrato. Limite 100Wh (≈27.000mAh). Un powerbank da 10.000mAh = ~37Wh. Verifica Wh sull'etichetta del tuo.</div><div class="ci-tags"><span class="tag t-urgent">Solo cabina — norma IATA</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Caricatore laptop + cavi USB-C (2 pezzi)</div><div class="ci-note">In cabina. Le prese USB del sedile A330-300 non hanno abbastanza potenza per il laptop. Il caricatore è fondamentale durante i 5h di scalo a FRA. 2 cavi perché si rompono.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Auricolari noise cancelling</div><div class="ci-note">Essenziali per 11h45m di volo. Il noise cancelling riduce l'affaticamento da rumore motori. Differenza tra arrivare riposato o esausto. Porta tappi di riserva per quando si scaricano.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Adattatore di corrente USA (mettilo in cabina per usarlo a FRA)</div><div class="ci-note">In cabina così ce l'hai durante i 5h di scalo a Francoforte per caricare il laptop.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">😴</span><div><div class="sec-title">Comfort per il volo lungo (11h 45m)</div><div class="sec-sub">La differenza tra arrivare pronti o distrutti</div></div><div class="sec-count" id="cnt-comfort">0/0</div></div>
+    <div class="checklist" id="sec-comfort">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Cuscinetto cervicale gonfiabile (J-pillow o Trtl)</div><div class="ci-note">11h45m in Economy senza supporto cervicale sono una sofferenza. Il gonfiabile J-pillow pesa 100g e si comprime in poco spazio. Fondamentale per dormire in volo.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Mascherina per dormire sagomata (eye mask)</div><div class="ci-note">Discover Airlines distribuisce kit base ma la mascherina è sottile. Una sagomata in memory foam blocca la luce molto meglio. Indispensabile per dormire sul volo diurno.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Tappi per le orecchie (backup se la batteria delle cuffie muore)</div><div class="ci-note">Tappi in silicone o espanso. €2 in farmacia, in tasca. Se le cuffie si scaricano a metà volo, i tappi salvano dalla fatica del rumore motori.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Calze a compressione leggera (15-20 mmHg)</div><div class="ci-note">12h con le gambe piegate predispone alla trombosi venosa profonda. Le calze a compressione riducono il rischio e il gonfiore. In farmacia ~€10-15. Le usano regolarmente i viaggiatori frequenti.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Sacchetto trasparente 1L con liquidi (obbligatorio al controllo sicurezza)</div><div class="ci-note">Regola europea obbligatoria: tutti i liquidi in cabina in sacchetto trasparente 1L, ogni contenitore max 100ml. Contenuto: crema solare piccola, dentifricio mini, colluttorio mini, dopobarba mini, crema mani.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Cambio di vestiario pulito (maglietta + biancheria)</div><div class="ci-note">Utile al rientro: cambiarti allo scalo di FRA dopo 11h di volo ti fa arrivare a Bologna come una persona normale. Mettilo in un sacchetto separato in cima alla cappelliera.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Melatonina 1-3mg (prima sera Las Vegas)</div><div class="ci-note">Prendi 1-3mg la prima sera a Las Vegas verso le 22:00 locali. Non è un sonnifero — regola il ritmo circadiano. Efficacissima con 9h di fuso.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB: ZAINO DA GIORNO ═══ -->
+<div class="tab-panel" id="tab-zaino">
+  <div class="bag-header bh-zaino"><div class="bh-icon">🎒</div><div><div class="bh-name">Zaino da giorno</div><div class="bh-sub">~20-25L · Cambia contenuto ogni giorno · Vietato al canyon il 20 aprile</div></div></div>
+  <div class="alert a-red"><div class="alert-title">🚫 Antelope Canyon 20 aprile — nessuno zaino, nessuna borsa</div>Regola senza eccezioni. Solo iPhone in mano e Fastjekt in tasca pantalone. Zaino chiuso in auto. A Horseshoe Bend (dopo il canyon) puoi portare lo zaino liberamente.</div>
+  <div class="alert a-gold"><div class="alert-title">💡 Logistica giornaliera</div>Canyon (20 apr): solo tasche corporali. Google Next (22-24 apr): zaino con laptop. Serate libere: laptop in hotel, zaino leggero. Golf (24 apr): solo abbigliamento, niente zaino. Pianifica la sera prima.</div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🗝️</span><div><div class="sec-title">Essenziali quotidiani</div><div class="sec-sub">La base di ogni giornata — escluso canyon day 20 aprile</div></div><div class="sec-count" id="cnt-daily">0/0</div></div>
+    <div class="checklist" id="sec-daily">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">iPhone + cavo corto 30cm per ricarica dal powerbank</div><div class="ci-note">Sotto uso intenso (Maps, foto, app Next, messaggi) la batteria dura 6-7h. Il cavo corto è pratico per caricare dallo zaino in movimento.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Powerbank — ricaricarlo ogni sera prima di dormire</div><div class="ci-note">Al Google Next le prese nei corridoi sono sempre occupate. La ricarica serale è la regola più importante: mai andare a dormire col powerbank scarico.</div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Fastjekt — tasca frontale, accessibile in 5 secondi</div><div class="ci-note">Non sepolto in fondo allo zaino. Il tempo conta in caso di shock anafilattico. Canyon day eccezione obbligatoria: in tasca pantalone.</div><div class="ci-tags"><span class="tag t-urgent">Sempre accessibile</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Borraccia da 750ml-1L (riempire in hotel ogni mattina)</div><div class="ci-note">Al Google Next acqua gratis ovunque — con la borraccia non compri mai una bottiglia in 3 giorni. Ai canyon è indispensabile. L'acqua di Vegas sa di cloro: riempi tu in hotel.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Badge Google Next + email invito Partner Summit (22-24 apr)</div><div class="ci-note">Senza badge nessuna sessione. Ricordati del superbooth "Partner Programs, Incentives & Support" nella Partner Summit Lounge per ritirare la partner pin esclusiva.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Business card Dinova in portabiglietti (30 pezzi in zaino + 5-6 in tasca)</div><div class="ci-note">In portabiglietti, non sciolte. Distribuirai soprattutto all'Happy Hour (mer 22), EMEA Welcome Reception (mar 21) e Next at Night (gio 23). Quelli in tasca sono per i momenti improvvisati.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Taccuino A5 + penna</div><div class="ci-note">Per catturare idee-flash, nomi di contatti, numeri di stand. Le sessioni vengono registrate su YouTube ma i dettagli dei contatti no — annotali subito. Spesso più veloce del laptop.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🎤</span><div><div class="sec-title">Aggiunte per Google Next (22-24 aprile)</div><div class="sec-sub">Mandalay Bay Convention Center — giornate 9:00–18:00+ intense</div></div><div class="sec-count" id="cnt-next">0/0</div></div>
+    <div class="checklist" id="sec-next">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Laptop + caricatore (per note, codelab, demo interattivi)</div><div class="ci-note">Le sessioni hands-on richiedono browser. Il WiFi del venue consuma più batteria del normale. Il caricatore è indispensabile — le prese nei corridoi ci sono ma sempre occupate.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Auricolari (sessioni affollate + chiamate in corridoio)</div><div class="ci-note">Alcune stanze laterali hanno acustica problematica. Utili anche per le chiamate nei corridoi senza disturbare chi ascolta le sessioni vicino.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">1-2 barrette energetiche (snack pomeridiano)</div><div class="ci-note">Il cibo nell'expo è costoso. Una barretta Clif Bar o Kind ti salva la concentrazione nel pomeriggio quando il jet lag colpisce ancora. Niente snack rumorosi durante le sessioni.</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="sec-emoji">🦅</span><div><div class="sec-title">Canyon day 20 aprile — solo in tasca, zaino in auto</div><div class="sec-sub">Poi zaino libero a Horseshoe Bend e nelle tappe pomeridiane</div></div><div class="sec-count" id="cnt-canyon">0/0</div></div>
+    <div class="checklist" id="sec-canyon">
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">iPhone in mano (carico 100% prima di entrare)</div><div class="ci-note">L'unica cosa che entra nel canyon oltre a te stesso. I light beam dell'Upper Antelope Canyon cambiano velocemente — tieniti pronto a scattare subito.</div></div></div>
+      <div class="ci urgent" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Fastjekt in tasca pantalone laterale profonda (pantaloni trekking obbligatori)</div><div class="ci-note">Deve stare completamente in tasca senza sporgere. Lettera medica piegata nello stesso pantalone o in tasca del petto.</div><div class="ci-tags"><span class="tag t-urgent">Obbligatorio</span><span class="tag t-med">Medico</span></div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Cash per mancia guida Navajo ($5-10/pp) — in tasca separata</div><div class="ci-note">La mancia è attesa culturalmente. In tasca separata dal portafogli: i portafogli spessi in tasca posteriore sono scomodi durante il percorso nel canyon.</div></div></div>
+      <div class="ci" onclick="toggle(this)"><div class="ci-box"></div><div class="ci-content"><div class="ci-title">Nello zaino in auto: acqua (1.5L/pp), snack, crema solare grande</div><div class="ci-note">Lo zaino rimane in auto ~1.5-2h durante il canyon. Dopo: ritiri tutto per Horseshoe Bend dove puoi portarlo liberamente.</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  ✈️ Las Vegas · Google Cloud Next 2026 · Checklist Fabio Monti · Dinova S.r.l.<br>
+  Versione sincronizzata e persistente su Notion → <a class="notion-link" href="https://www.notion.so/34627191724881b7bfede7b2a485d47c" target="_blank" rel="noopener">Apri database Checklist Las Vegas 2026</a><br>
+  <span style="color:var(--dim)">Questo file resta come backup offline: le spunte qui sono locali al browser e non vengono sincronizzate.</span>
+</footer>
+
+<script>
+const KEY = 'lv26_v5';
+let state = {};
+function load() { try { state = JSON.parse(localStorage.getItem(KEY)||'{}'); } catch(e) { state={}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+function toggle(el) {
+  const id = el.dataset.id;
+  state[id] = !state[id];
+  apply(el);
+  save();
+  updateAll();
+}
+function apply(el) {
+  const done = !!state[el.dataset.id];
+  el.classList.toggle('done', done);
+  el.querySelector('.ci-box').textContent = done ? '✓' : '';
+}
+function assignIds() {
+  let i = 0;
+  document.querySelectorAll('.ci').forEach(el => { el.dataset.id = 'c' + i++; });
+}
+function restore() { document.querySelectorAll('.ci').forEach(apply); }
+
+function updateAll() {
+  const all = document.querySelectorAll('.ci');
+  const done = document.querySelectorAll('.ci.done');
+  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+  document.getElementById('prog-text').textContent = done.length + ' / ' + all.length + ' (' + pct + '%)';
+  document.getElementById('prog-fill').style.width = pct + '%';
+  [
+    ['cnt-doc','sec-doc'],['cnt-med','sec-med'],['cnt-book','sec-book'],
+    ['cnt-tech','sec-tech'],['cnt-home','sec-home'],
+    ['cnt-cloth','sec-cloth'],['cnt-shoes','sec-shoes'],['cnt-cos','sec-cos'],
+    ['cnt-docs2','sec-docs2'],['cnt-elec','sec-elec'],['cnt-comfort','sec-comfort'],
+    ['cnt-daily','sec-daily'],['cnt-next','sec-next'],['cnt-canyon','sec-canyon']
+  ].forEach(([cId, sId]) => {
+    const sec = document.getElementById(sId);
+    const cnt = document.getElementById(cId);
+    if (!sec || !cnt) return;
+    const a = sec.querySelectorAll('.ci').length;
+    const d = sec.querySelectorAll('.ci.done').length;
+    cnt.textContent = d + '/' + a;
+    d === a && a > 0 ? cnt.classList.add('done-all') : cnt.classList.remove('done-all');
+  });
+}
+
+const panels = { pre:'tab-pre', stiva:'tab-stiva', carry:'tab-carry', zaino:'tab-zaino' };
+function showTab(key, btn) {
+  Object.values(panels).forEach(id => document.getElementById(id).classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById(panels[key]).classList.add('on');
+  btn.classList.add('on');
+  updateAll();
+}
+
+load(); assignIds(); restore(); updateAll();
+</script>
+</body>
+</html>
