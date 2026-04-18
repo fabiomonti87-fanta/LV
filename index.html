@@ -123,6 +123,29 @@
 
   .footer{text-align:center;padding:18px 20px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);margin-top:30px}
 
+  /* BOTTOM BAR — Box Documenti sticky */
+  .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(180deg,rgba(8,13,24,0) 0%,var(--bg) 30%,var(--bg) 100%);padding:10px 14px 14px;border-top:1px solid var(--border);backdrop-filter:blur(8px)}
+  .bb-inner{max-width:840px;margin:0 auto;display:flex;gap:8px;align-items:stretch}
+  .bb-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#1a1400 0%,#2d2010 100%);border:1px solid var(--gold-border);border-radius:10px;padding:12px 16px;color:#fde068;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .15s,border-color .15s}
+  .bb-btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+  .bb-btn .bb-ic{font-size:18px}
+  .bb-btn .bb-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+  .bb-btn .bb-sub{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+  body{padding-bottom:72px}
+  @media(max-width:560px){.bb-btn{padding:11px 14px;font-size:12px}body{padding-bottom:68px}}
+
+  /* SUB-PAGE SHEET */
+  .sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .28s ease;backdrop-filter:blur(3px)}
+  .sheet-overlay.open{opacity:1;pointer-events:all}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;height:92dvh;background:var(--bg);border-radius:16px 16px 0 0;border-top:1px solid var(--border);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,.68,0,1.1);display:flex;flex-direction:column}
+  .sheet.open{transform:translateY(0)}
+  .sheet-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 0;flex-shrink:0}
+  .sheet-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px;flex-shrink:0;border-bottom:1px solid var(--border)}
+  .sheet-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff}
+  .sheet-close{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .sheet-close:hover{background:var(--surface)}
+  .sheet iframe{flex:1;border:none;width:100%;border-radius:0}
+
   /* WEATHER WIDGET */
   .wx-bar{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 18px}
   .wx-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:11px;color:var(--dim);line-height:1.4}
@@ -928,7 +951,75 @@
   Dinova S.r.l. — Google Cloud Premier Partner Italy 🏆
 </div>
 
+<div class="bottom-bar" role="navigation" aria-label="Collegamenti rapidi">
+  <div class="bb-inner">
+    <a class="bb-btn" href="https://www.notion.so/34b8f4810f5f42f19f18a74410d4c41a?v=269e5af26ad441749683d126a17f57be" target="_blank" rel="noopener" onclick="return openNotionApp(event, this.href)">
+      <span class="bb-ic">📁</span>
+      <span class="bb-label">
+        <span>Box Documenti</span>
+        <span class="bb-sub">Apri in app Notion</span>
+      </span>
+    </a>
+    <button class="bb-btn" onclick="openSheet()" style="border:0;background:linear-gradient(135deg,#030d1f 0%,#0c1830 100%);border:1px solid var(--blue-border);color:#93c5fd">
+      <span class="bb-ic">🧳</span>
+      <span class="bb-label">
+        <span>Checklist Valigia</span>
+        <span class="bb-sub" style="color:#3b82f6">Apri sub-page</span>
+      </span>
+    </button>
+  </div>
+</div>
+
+<div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Checklist Valigia">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <span class="sheet-title">🧳 Checklist Valigia</span>
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Chiudi">✕</button>
+  </div>
+  <iframe id="sheet-iframe" src="" title="Checklist Valigia"></iframe>
+</div>
+
 <script>
+function openNotionApp(e, webUrl){
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(!isMobile){ return true; }
+  e.preventDefault();
+  var notionUrl = webUrl.replace(/^https?:\/\//,'notion://');
+  var t0 = Date.now();
+  var hidden = false;
+  var onVis = function(){ if(document.hidden) hidden = true; };
+  document.addEventListener('visibilitychange', onVis);
+  var iframe = document.createElement('iframe');
+  iframe.style.cssText = 'display:none;position:absolute;width:1px;height:1px;';
+  iframe.src = notionUrl;
+  document.body.appendChild(iframe);
+  setTimeout(function(){
+    try{ document.body.removeChild(iframe); }catch(_){}
+    document.removeEventListener('visibilitychange', onVis);
+    if(!hidden && (Date.now()-t0) < 2000){
+      window.open(webUrl,'_blank','noopener');
+    }
+  }, 1500);
+  return false;
+}
+
+function openSheet(){
+  var iframe = document.getElementById('sheet-iframe');
+  if(!iframe.src || iframe.src === window.location.href){
+    iframe.src = 'Checklist_Valigia.html';
+  }
+  document.getElementById('sheet').classList.add('open');
+  document.getElementById('sheet-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('open');
+  document.getElementById('sheet-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+
 function sd(n){
   document.querySelectorAll('.dc').forEach(function(c,i){c.classList.toggle('on',i===n)});
   document.querySelectorAll('.nb').forEach(function(b,i){b.classList.toggle('on',i===n)});
