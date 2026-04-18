@@ -123,6 +123,15 @@
 
   .footer{text-align:center;padding:18px 20px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);margin-top:30px}
 
+  /* WEATHER WIDGET */
+  .wx-bar{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 18px}
+  .wx-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:11px;color:var(--dim);line-height:1.4}
+  .wx-pill .wx-ic{font-size:14px}
+  .wx-pill .wx-city{color:var(--text);font-weight:600}
+  .wx-pill .wx-tmp{color:#fde068;font-weight:600}
+  .wx-pill .wx-desc{color:var(--dim)}
+  .wx-pill .wx-tz{color:#93c5fd;border-left:1px solid var(--border);padding-left:8px;margin-left:3px;font-size:10px}
+
   @media(max-width:560px){
     .hero h1{font-size:18px}
     .dt{font-size:15px}
@@ -188,11 +197,42 @@
     <div class="dh">
       <div>
         <div class="dt">Domenica 19 Aprile — Arrivo a Las Vegas</div>
-        <div class="ds">BLQ 06:15 → FRA 07:50 → LAS 15:35 · Alamo · Aria check-in</div>
+        <div class="ds">Ritrovo Dinova 03:30 · BLQ 06:15 → FRA 07:50 → LAS 15:35 · Alamo · Aria check-in</div>
       </div>
       <div class="badge" style="background:#1e3a5f;color:#60a5fa">✈️ Viaggio</div>
     </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="44.494" data-lon="11.343" data-date="2026-04-19" data-city="Bologna">
+        <span class="wx-ic">⛅</span>
+        <span class="wx-city">Bologna</span>
+        <span class="wx-tmp">18° / 9°</span>
+        <span class="wx-desc">Variabile</span>
+        <span class="wx-tz">CEST UTC+2</span>
+      </div>
+      <div class="wx-pill" data-lat="50.110" data-lon="8.682" data-date="2026-04-19" data-city="Frankfurt">
+        <span class="wx-ic">🌧️</span>
+        <span class="wx-city">Frankfurt</span>
+        <span class="wx-tmp">14° / 5°</span>
+        <span class="wx-desc">Pioggia lieve</span>
+        <span class="wx-tz">CEST UTC+2</span>
+      </div>
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-19" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">26° / 13°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
+    </div>
     <div class="tl">
+      <div class="ti">
+        <div class="ti-t">03:30</div>
+        <div class="ti-i" style="background:#1a1400">🚐</div>
+        <div class="ti-b">
+          <div class="ti-ti">Ritrovo in Dinova — trasferimento in aeroporto</div>
+          <div class="ti-d">Appuntamento alle <b>03:30</b> presso Dinova S.r.l. per partenza in auto verso BLQ. Check-in Lufthansa apre alle 04:15; arrivo aeroporto target 04:30.</div>
+        </div>
+      </div>
       <div class="ti">
         <div class="ti-t">06:15</div>
         <div class="ti-i" style="background:#1e3a5f">✈️</div>
@@ -246,6 +286,22 @@
         <div class="ds">LV → Page, AZ (~4.5h) · Tour 12:50 AZ time · Horseshoe Bend · Tappe verso Kanab · Pernottamento Kanab, UT</div>
       </div>
       <div class="badge" style="background:var(--green-bg);color:#86efac">🦅 Escursione</div>
+    </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="36.914" data-lon="-111.458" data-date="2026-04-20" data-city="Page">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Page, AZ</span>
+        <span class="wx-tmp">22° / 8°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">MST UTC−7 (no DST) · IT −9h</span>
+      </div>
+      <div class="wx-pill" data-lat="37.047" data-lon="-112.527" data-date="2026-04-20" data-city="Kanab">
+        <span class="wx-ic">🌤️</span>
+        <span class="wx-city">Kanab, UT</span>
+        <span class="wx-tmp">21° / 7°</span>
+        <span class="wx-desc">Poco nuvoloso</span>
+        <span class="wx-tz">MDT UTC−6 · IT −8h</span>
+      </div>
     </div>
     <div class="blk bg" style="margin-bottom:14px">
       <div class="bk-t">📍 Confermato con Andrea Montanari</div>
@@ -397,6 +453,22 @@
       </div>
       <div class="badge" style="background:#292524;color:#fb923c">🏆 Giornata speciale</div>
     </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="37.047" data-lon="-112.527" data-date="2026-04-21" data-city="Kanab">
+        <span class="wx-ic">🌤️</span>
+        <span class="wx-city">Kanab, UT</span>
+        <span class="wx-tmp">20° / 6°</span>
+        <span class="wx-desc">Poco nuvoloso</span>
+        <span class="wx-tz">MDT UTC−6 · IT −8h</span>
+      </div>
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-21" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">27° / 14°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
+    </div>
     <div class="blk btrophy" style="margin-bottom:14px">
       <div class="bk-t">🏆 OGGI DINOVA RITIRA IL PREMIO</div>
       Google Cloud Partner Awards 2026 — miglior partner italiano. Ore 17:00. A seguire EMEA Welcome Reception. La giornata di rientro deve essere gestita con precisione per rispettare questi orari.
@@ -540,6 +612,15 @@
       </div>
       <div class="badge" style="background:var(--purple-bg);color:#c084fc">🎤 Google Next</div>
     </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-22" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">28° / 15°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
+    </div>
     <div class="blk bi" style="margin-bottom:14px">
       <div class="bk-t">📍 Venue: Mandalay Bay Convention Center</div>
       Dall'Aria: 20 min a piedi lungo il Boulevard, oppure 5 min Uber. Porta il Full Conference Ticket (a nome Monti). Attività: vai al superbooth "Partner Programs, Incentives &amp; Support" nella Partner Summit Lounge — mostra l'email di invito per ritirare la <b>partner pin esclusiva</b>.
@@ -590,6 +671,15 @@
       </div>
       <div class="badge" style="background:var(--purple-bg);color:#c084fc">🎤 Google Next</div>
     </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-23" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">28° / 15°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
+    </div>
     <div class="tl">
       <div class="ti">
         <div class="ti-t">08:00</div>
@@ -626,6 +716,15 @@
         <div class="ds">Next fino alle 15:00 · Palm Course Angel Park 14:15 · Sera: poligono di tiro</div>
       </div>
       <div class="badge" style="background:#292524;color:#fb923c">⛳ Golf Day</div>
+    </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-24" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">29° / 16°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
     </div>
     <div class="blk bg" style="margin-bottom:14px">
       <div class="bk-t">⛳ Golf già prenotato e pagato — nessuna azione richiesta</div>
@@ -681,6 +780,15 @@
         <div class="ds">Tutto il giorno libero · LH 4353 LAS 21:10 → FRA 26/04 17:10</div>
       </div>
       <div class="badge" style="background:var(--green-bg);color:#86efac">🌴 Libero + ✈️</div>
+    </div>
+    <div class="wx-bar">
+      <div class="wx-pill" data-lat="36.175" data-lon="-115.136" data-date="2026-04-25" data-city="Las Vegas">
+        <span class="wx-ic">☀️</span>
+        <span class="wx-city">Las Vegas</span>
+        <span class="wx-tmp">29° / 16°</span>
+        <span class="wx-desc">Sereno</span>
+        <span class="wx-tz">PDT UTC−7 · IT −9h</span>
+      </div>
     </div>
     <div class="blk ba" style="margin-bottom:14px">
       Niente auto, niente impegni fino alle 18:30. Scegli all'ultimo cosa fare dalla sezione "attrazioni libere" qui sotto — o semplicemente rilassati in piscina. L'ultimo giorno a Las Vegas si pianifica come viene.
@@ -832,6 +940,47 @@ function tog(show,hides,btn){
   btn.closest('.og').querySelectorAll('.ob').forEach(function(b){b.classList.remove('on')});
   btn.classList.add('on');
 }
+
+/* Meteo live via Open-Meteo (no key). Se offline o errore, resta il fallback statico. */
+var WMO = {
+  0:['☀️','Sereno'],
+  1:['🌤️','Quasi sereno'],2:['⛅','Poco nuvoloso'],3:['☁️','Nuvoloso'],
+  45:['🌫️','Nebbia'],48:['🌫️','Nebbia gelo'],
+  51:['🌦️','Pioviggine'],53:['🌦️','Pioviggine'],55:['🌦️','Pioviggine forte'],
+  56:['🌨️','Pioggia gelata'],57:['🌨️','Pioggia gelata'],
+  61:['🌧️','Pioggia lieve'],63:['🌧️','Pioggia'],65:['🌧️','Pioggia forte'],
+  66:['🌨️','Pioggia gelata'],67:['🌨️','Pioggia gelata'],
+  71:['❄️','Neve lieve'],73:['❄️','Neve'],75:['❄️','Neve forte'],77:['❄️','Granuli neve'],
+  80:['🌦️','Rovesci'],81:['🌦️','Rovesci'],82:['🌦️','Rovesci forti'],
+  85:['🌨️','Rovesci neve'],86:['🌨️','Rovesci neve'],
+  95:['⛈️','Temporale'],96:['⛈️','Temporale+grandine'],99:['⛈️','Temporale+grandine']
+};
+function hydrateWeather(){
+  var pills = document.querySelectorAll('.wx-pill');
+  pills.forEach(function(p){
+    var lat=p.dataset.lat, lon=p.dataset.lon, date=p.dataset.date;
+    if(!lat||!lon||!date) return;
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+            '&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto'+
+            '&start_date='+date+'&end_date='+date;
+    fetch(url).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){
+        if(!j.daily||!j.daily.temperature_2m_max) return;
+        var tmax=Math.round(j.daily.temperature_2m_max[0]);
+        var tmin=Math.round(j.daily.temperature_2m_min[0]);
+        var code=j.daily.weathercode[0];
+        var def=WMO[code]||['🌤️','—'];
+        var icEl=p.querySelector('.wx-ic'),
+            tmpEl=p.querySelector('.wx-tmp'),
+            dsEl=p.querySelector('.wx-desc');
+        if(icEl)icEl.textContent=def[0];
+        if(tmpEl)tmpEl.textContent=tmax+'° / '+tmin+'°';
+        if(dsEl)dsEl.textContent=def[1];
+      })
+      .catch(function(){ /* mantieni fallback statico */ });
+  });
+}
+document.addEventListener('DOMContentLoaded', hydrateWeather);
 </script>
 </body>
 </html>
